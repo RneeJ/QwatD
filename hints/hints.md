@@ -24,7 +24,7 @@ Linking requests to responses:
 
 
 ## 1. USR-DR164 
-You can buy the PUSR USR-164 at the PUSR store at Alie. You need the **RS485** lipstick.
+You can buy the PUSR USR-DR164 at the PUSR store at Alie. You need the **RS485** lipstick.
 
 Use fixed IP adresses.
 
