@@ -35,12 +35,15 @@ Important setup pages of the DR164 :
 
 |Work mode | Sta setting | Serial setting | Net setting |
 |----------|-------------|----------------|-------------|
-|<img width="188" height="134" alt="QwatD - DR164 Work mode" src="https://github.com/user-attachments/assets/bb882ea7-19e9-4775-982e-546f126e0f2d" />|<img width="188" height="134" alt="QwatD - DR164 Sta Setting" src="https://github.com/user-attachments/assets/0c8ef484-44db-429a-9566-70434dfb182e" />|<img width="188" height="134" alt="QwatD - DR164 Serial Setting" src="https://github.com/user-attachments/assets/b6cd9f41-61a8-40d0-9d71-4eba6ac5f853" />|<img width="188" height="134" alt="QwatD - DR164 Net Setting" src="https://github.com/user-attachments/assets/4d18950a-8880-47ef-9b39-025af6e5678e" />|
+|<img width="188" height="134" alt="QwatD - DR164 Work mode" src="https://github.com/user-attachments/assets/bb882ea7-19e9-4775-982e-546f126e0f2d" />|<img width="188" height="134" alt="QwatD - DR164 Sta Setting" src="https://github.com/user-attachments/assets/0c8ef484-44db-429a-9566-70434dfb182e" />|<img width="188" height="134" alt="QwatD - DR164 Serial Setting" src="https://github.com/user-attachments/assets/787de262-8101-47e8-8c91-edb0c095fbcc" /><img width="188" height="134" alt="QwatD - DR164 Net Setting" src="https://github.com/user-attachments/assets/4d18950a-8880-47ef-9b39-025af6e5678e" />|
+
+
+<img width="1514" height="1134" alt="QwatD - DR164 Serial Setting-v2" src="https://github.com/user-attachments/assets/787de262-8101-47e8-8c91-edb0c095fbcc" />
 
 ## 2. Connecting to the CiC
 1. **Power Down:** Let your heatpump come to a halt by lowering the temperature. The heatpump should be completly off and outside temperature should be well above zero to prevent damage. Completely disconnect power both the Quatt outdoor unit(s) and the CiC before connecting any cables ! 
-2. **Connect cables:** A good option is to put cables directly together in a **ferrule** (adereindhuls). Remember putting A/A , B/B , GND/GND together. 
-3. **Powering the USR-DR164:** You can use any old 5 volt 0,5 A - 1,0 A household adapter. The DR-164 only needs 170–350 mA at 5V (roughly 0.85–1.75 W at 5V)
+2. **Connect cables:** A good option is to put cables directly together or in a **ferrule** (adereindhuls). Remember putting A/A , B/B , GND/GND together. 
+3. **Powering the USR-DR164:** You can use any old 5 to 36 volt 1,0 A or up household adapter. The DR-164 only needs 170–350 mA at 5V (roughly 0.85–1.75 W at 5V)
 
 ## 3. The Docker container
 This easy setup only has to concentrate on decoding the messages over modbus, because the DR164 handles all the communication in and out.
@@ -61,6 +64,14 @@ You can copy the lines from .._Single or .._Duo into your own `MqttMapper.json` 
 When copying **(appending !) into an existing `MqttMapper.json` you have to remove the last } of the existing and the first { of the new lines, connect old and new by adding a ',' to the forelast } !**
 
 MqttMapper only reads the configuration file at startup of Domoticz ; so every change needs a restart of Domoticz.
+
+# Debugging
+
+When debugging remember that the Quatt-sniffer only outputs and sends an MQTT message if the CRC check is valid.
+
+You can check :
+- if there are data sent from the DR164 with the command `nc 192.168.2.203 8899 | xxd`
+- if data is received in MQTT by checking with MQTTExplorer onder topic Quatt
 
 # Testing
 When testing with an other RS485 device you need the same communication parameters on the RS485 side as on the DR164 side!
