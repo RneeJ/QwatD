@@ -37,9 +37,6 @@ Important setup pages of the DR164 :
 |----------|-------------|----------------|-------------|
 |<img width="188" height="134" alt="QwatD - DR164 Work mode" src="https://github.com/user-attachments/assets/bb882ea7-19e9-4775-982e-546f126e0f2d" />|<img width="188" height="134" alt="QwatD - DR164 Sta Setting" src="https://github.com/user-attachments/assets/0c8ef484-44db-429a-9566-70434dfb182e" />|<img width="188" height="134" alt="QwatD - DR164 Serial Setting" src="https://github.com/user-attachments/assets/787de262-8101-47e8-8c91-edb0c095fbcc" /><img width="188" height="134" alt="QwatD - DR164 Net Setting" src="https://github.com/user-attachments/assets/4d18950a-8880-47ef-9b39-025af6e5678e" />|
 
-
-<img width="1514" height="1134" alt="QwatD - DR164 Serial Setting-v2" src="https://github.com/user-attachments/assets/787de262-8101-47e8-8c91-edb0c095fbcc" />
-
 ## 2. Connecting to the CiC
 1. **Power Down:** Let your heatpump come to a halt by lowering the temperature. The heatpump should be completly off and outside temperature should be well above zero to prevent damage. Completely disconnect power both the Quatt outdoor unit(s) and the CiC before connecting any cables ! 
 2. **Connect cables:** A good option is to put cables directly together or in a **ferrule** (adereindhuls). Remember putting A/A , B/B , GND/GND together. 
