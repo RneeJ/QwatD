@@ -1,4 +1,7 @@
-`Status : tested but not live`
+`Status : LIVE on Single Quatt V2`
+**IMPORTANT**
+- Baudrate needs to be 19.200
+- scaling factors for temperature are changed with offset : 30 and factor : 0,01
 
 # QwatD : Quatt Modbus Sniffer for Domoticz using USR-DR164 & Docker
 A passive (**read-only**) Modbus RTU sniffer running in Docker for the **Quatt hybrid heat pump** (both **Quatt Single** and **Quatt Duo** models). The tool monitors the RS485 connection between the Quatt CiC and the outdoor unit(s) via a **PUSR USR-DR164** device, publishing all measured values ​​as JSON to MQTT for direct integration into **Domoticz** (using MqttMapper).
@@ -28,7 +31,7 @@ Thankx for inspiration : [OpenQuatt](https://github.com/OpenQuatt/OpenQuatt) and
 Read the manual and configure the USR-DR164 via its web interface:
 * **Network:** Static IP address (e.g., `192.168.2.203`), Socket A set to **TCP Server**, port `8899`.
 * **Work Mode:** **Transparent Transmission** (do *not* enable Modbus Protocol Conversion).
-* **Serial Port:** `9600 baud`, `8 data bits`, `No parity`, `1 stop bit` (`9600 8N1`).
+* **Serial Port:** `19200 baud`, `8 data bits`, `No parity`, `1 stop bit` (`19200 8N1`).
 
 [Hints for setup](/hints/hints.md#1-usr-dr164)
 
