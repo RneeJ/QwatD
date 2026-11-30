@@ -9,7 +9,7 @@ import paho.mqtt.client as mqtt
 # =============================================================================
 # Configuratie via omgevingsvariabelen
 # =============================================================================
-DR164_IP = os.getenv("DR164_IP", "192.168.2.203")
+DR164_IP = os.getenv("DR164_IP", "192.168.2.203")        # use a fixed IP
 DR164_PORT = int(os.getenv("DR164_PORT", "8899"))
 QUATT_UNITS = int(os.getenv("QUATT_UNITS", "1"))          # 1 = Single, 2 = Duo
 PUBLISH_INTERVAL = int(os.getenv("PUBLISH_INTERVAL", "5"))
@@ -17,8 +17,8 @@ PUBLISH_INTERVAL = int(os.getenv("PUBLISH_INTERVAL", "5"))
 MQTT_BROKER = os.getenv("MQTT_BROKER", "127.0.0.1")
 MQTT_PORT = int(os.getenv("MQTT_PORT", "1883"))
 MQTT_TOPIC_PREFIX = os.getenv("MQTT_TOPIC_PREFIX", "Quatt").rstrip("/")
-MQTT_USER = os.getenv("MQTT_USER", "rene")
-MQTT_PASS = os.getenv("MQTT_PASS", "rene")
+MQTT_USER = os.getenv("MQTT_USER", "****")         # Use your own
+MQTT_PASS = os.getenv("MQTT_PASS", "****")         # use your own
 
 RAW_LOG = os.getenv("RAW_LOG", "false").lower() in ("1", "true", "yes")
 
