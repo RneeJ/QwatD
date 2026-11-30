@@ -9,7 +9,7 @@ import paho.mqtt.client as mqtt
 # =============================================================================
 # Configuratie via omgevingsvariabelen
 # =============================================================================
-DR164_IP = os.getenv("DR164_IP", "192.168.2.203")			# use a fixed IP adres
+DR164_IP = os.getenv("DR164_IP", "192.168.2.203")
 DR164_PORT = int(os.getenv("DR164_PORT", "8899"))
 QUATT_UNITS = int(os.getenv("QUATT_UNITS", "1"))          # 1 = Single, 2 = Duo
 PUBLISH_INTERVAL = int(os.getenv("PUBLISH_INTERVAL", "5"))
@@ -17,8 +17,8 @@ PUBLISH_INTERVAL = int(os.getenv("PUBLISH_INTERVAL", "5"))
 MQTT_BROKER = os.getenv("MQTT_BROKER", "127.0.0.1")
 MQTT_PORT = int(os.getenv("MQTT_PORT", "1883"))
 MQTT_TOPIC_PREFIX = os.getenv("MQTT_TOPIC_PREFIX", "Quatt").rstrip("/")
-MQTT_USER = os.getenv("MQTT_USER", "****")			# Your MQTT credentials
-MQTT_PASS = os.getenv("MQTT_PASS", "****")			# Your MQTT credentials
+MQTT_USER = os.getenv("MQTT_USER", "rene")
+MQTT_PASS = os.getenv("MQTT_PASS", "rene")
 
 RAW_LOG = os.getenv("RAW_LOG", "false").lower() in ("1", "true", "yes")
 
@@ -47,8 +47,8 @@ def verify_crc(frame: bytes) -> bool:
     return calc_crc == recv_crc
 
 
-def to_signed16(val: int) -> int:
-    return val - 0x10000 if val >= 0x8000 else val
+def decode_quatt_temp(raw: int) -> float:
+    return round((raw * 0.01) - 30.0, 2)
 
 
 # =============================================================================
@@ -128,7 +128,6 @@ class QuattDecoder:
 
         for offset, raw in enumerate(vals):
             reg = start_addr + offset
-            sval = to_signed16(raw)
 
             # --- Stuurregisters vanuit CiC ---
             if reg == 1999:
@@ -169,15 +168,15 @@ class QuattDecoder:
                 data["four_way_valve"] = 1 if (raw & (1 << 6)) else 0
                 data["pump_relay"] = 1 if (raw & (1 << 11)) else 0
 
-            # --- Temperaturen (let op: signed 16-bit voor vorst onder 0 °C) ---
+            # --- Temperaturen (schaal 0.01 en offset -30.0 °C) ---
             elif reg == 2110:
-                data["temp_outside"] = round(sval * 0.1, 1)
+                data["temp_outside"] = decode_quatt_temp(raw)
             elif reg == 2111:
-                data["temp_evaporator_coil"] = round(sval * 0.1, 1)
+                data["temp_evaporator_coil"] = decode_quatt_temp(raw)
             elif reg == 2112:
-                data["temp_gas_discharge"] = round(sval * 0.1, 1)
+                data["temp_gas_discharge"] = decode_quatt_temp(raw)
             elif reg == 2113:
-                data["temp_gas_return"] = round(sval * 0.1, 1)
+                data["temp_gas_return"] = decode_quatt_temp(raw)
 
             # --- Drukken & Alarmbits ---
             elif reg == 2115:
@@ -201,15 +200,15 @@ class QuattDecoder:
 
             # --- Water- en koudemiddeltemperaturen ---
             elif reg == 2131:
-                data["temp_condensing"] = round(sval * 0.1, 1)
+                data["temp_condensing"] = decode_quatt_temp(raw)
             elif reg == 2132:
-                data["temp_evaporating"] = round(sval * 0.1, 1)
+                data["temp_evaporating"] = decode_quatt_temp(raw)
             elif reg == 2133:
-                data["temp_water_in"] = round(sval * 0.1, 1)
+                data["temp_water_in"] = decode_quatt_temp(raw)
             elif reg == 2134:
-                data["temp_water_out"] = round(sval * 0.1, 1)
+                data["temp_water_out"] = decode_quatt_temp(raw)
             elif reg == 2135:
-                data["temp_condenser_coil"] = round(sval * 0.1, 1)
+                data["temp_condenser_coil"] = decode_quatt_temp(raw)
 
             # --- Pompvermogen en Waterflow ---
             elif reg == 2137:
