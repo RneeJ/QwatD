@@ -1,4 +1,5 @@
-`Status : LIVE on Single Quatt V2`
+**`Status : LIVE on Single Quatt V2`**
+
 **IMPORTANT**
 - Baudrate needs to be 19.200
 - scaling factors for temperature are changed with offset : 30 and factor : 0,01
