@@ -72,7 +72,7 @@ When debugging remember that the Quatt-sniffer only outputs and sends an MQTT me
 
 You can check :
 - if there are data sent from the DR164 with the command `nc 192.168.2.203 8899 | xxd`
-- if data is received in MQTT by checking with MQTTExplorer onder topic Quatt
+- if data is received in MQTT by checking with MQTTExplorer under topic Quatt
 
 # Testing
 When testing with an other RS485 device you need the same communication parameters on the RS485 side as on the DR164 side!
