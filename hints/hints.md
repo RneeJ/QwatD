@@ -42,6 +42,10 @@ Important setup pages of the DR164 :
 2. **Connect cables:** A good option is to put cables directly together or in a **ferrule** (adereindhuls). Remember putting A/A , B/B , GND/GND together. 
 3. **Powering the USR-DR164:** You can use any old 5 to 36 volt 1,0 A or up household adapter. The DR-164 only needs 170–350 mA at 5V (roughly 0.85–1.75 W at 5V)
 
+|**EXAMPLE SCHEME : check your own / can be different. Connections are made on your own risk, when using this setup you are the only one that is responsible.**|
+|----------------------------------------------------------------------------------------------------------|
+|  <p align="center"> <img width="350" height="433" alt="Connection scheme" src="https://github.com/user-attachments/assets/c6f0fb64-ce51-47ce-bb34-cb93ae520ca5" /> |
+
 ## 3. The Docker container
 This easy setup only has to concentrate on decoding the messages over modbus, because the DR164 handles all the communication in and out.
 It all resulted in a very short python program of about 300 lines and 14 kb, the complete python environment in the docker image however needs around 150 Mb. 
