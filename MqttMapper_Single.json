@@ -43,17 +43,6 @@
             "digits": 1
         }
     },
-    "Quatt_HP1_Condenser_Coil_Temp": {
-        "topic": "Quatt/hp1",
-        "key": "Quatt_HP1-Condenser_Coil_Temp",
-        "type": "80",
-        "subtype": "5",
-        "switchtype": "0",
-        "mapping": {
-            "item": "temp_condenser_coil",
-            "digits": 1
-        }
-    },
     "Quatt_HP1_Gas_Discharge_Temp": {
         "topic": "Quatt/hp1",
         "key": "Quatt_HP1-Gas_Discharge_Temp",
@@ -62,17 +51,6 @@
         "switchtype": "0",
         "mapping": {
             "item": "temp_gas_discharge",
-            "digits": 1
-        }
-    },
-    "Quatt_HP1_Gas_Return_Temp": {
-        "topic": "Quatt/hp1",
-        "key": "Quatt_HP1-Gas_Return_Temp",
-        "type": "80",
-        "subtype": "5",
-        "switchtype": "0",
-        "mapping": {
-            "item": "temp_gas_return",
             "digits": 1
         }
     },
@@ -117,7 +95,7 @@
         "switchtype": "0",
         "mapping": {
             "item": "pump_power",
-            "digits": 0
+            "digits": 1
         }
     },
     "Quatt_HP1_Compressor_Freq_Actual": {
