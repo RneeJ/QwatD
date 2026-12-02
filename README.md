@@ -1,11 +1,5 @@
 **`Status : LIVE on Single Quatt V2`**
 
-**IMPORTANT**
-- Baudrate needs to be 19.200
-- scaling factors for temperature are changed with offset : 30 and factor : 0,01
-- TO DO : scaling factors for `pump_power` ,  `pump_flow` (if you want you can ad `"multiplier": 0.1` in the `mqttmapper.json`)
-- TO DO : removing unused `...Gas_Return_Temp` , `...Condenser_Coil_Temp` (if you want you can remove them in the `mqttmapper.json`)
-
 # QwatD : Quatt Modbus Sniffer for Domoticz using USR-DR164 & Docker
 A passive (**read-only**) Modbus RTU sniffer running in Docker for the **Quatt hybrid heat pump** (both **Quatt Single** and **Quatt Duo** models). The tool monitors the RS485 connection between the Quatt CiC and the outdoor unit(s) via a **PUSR USR-DR164** device, publishing all measured values ​​as JSON to MQTT for direct integration into **Domoticz** (using MqttMapper).
 
