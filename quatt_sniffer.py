@@ -175,9 +175,7 @@ class QuattDecoder:
                 data["temp_evaporator_coil"] = decode_quatt_temp(raw)
             elif reg == 2112:
                 data["temp_gas_discharge"] = decode_quatt_temp(raw)
-            elif reg == 2113:
-                data["temp_gas_return"] = decode_quatt_temp(raw)
-
+          
             # --- Drukken & Alarmbits ---
             elif reg == 2115:
                 data["dipswitch"] = raw
@@ -193,6 +191,7 @@ class QuattDecoder:
                 data["alarm_2120"] = raw
             elif reg == 2121:
                 data["alarm_2121"] = raw
+                data["alarm_flags"] = data.get("alarm_2119", 0) | data.get("alarm_2120", 0) | raw
             elif reg == 2122:
                 data["firmware_version"] = raw
             elif reg == 2123:
@@ -207,15 +206,13 @@ class QuattDecoder:
                 data["temp_water_in"] = decode_quatt_temp(raw)
             elif reg == 2134:
                 data["temp_water_out"] = decode_quatt_temp(raw)
-            elif reg == 2135:
-                data["temp_condenser_coil"] = decode_quatt_temp(raw)
 
             # --- Pompvermogen en Waterflow ---
             elif reg == 2137:
-                data["pump_power"] = raw
+                data["pump_power"] = round(raw * 0.1, 1)
             elif reg == 2138:
-                data["pump_flow"] = round(raw * 0.1, 1)
-
+                data["pump_flow"] = round(raw * 0.618, 1)
+                
     def get_snapshot(self):
         with self.lock:
             return {
