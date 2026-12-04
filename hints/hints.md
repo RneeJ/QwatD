@@ -23,7 +23,7 @@ Linking requests to responses:
 | 2137 to 2138|	2 reg (FC=03)|	Pump power & water flow|
 
 ### About offset and scaling
-The datastream from the Quatt heatpump is normalized. This could also have ben done in MqttMapper.
+The datastream from the Quatt heatpump is normalized. This could also have be done in MqttMapper.
 - for temperature ; offset = 30 , scaling factor = 0,1 
 - for `pump_power`; scaling factor = 0.1
 - for `pump_flow` ; scaling factor = 0.618 (from l/min to l/hr)
