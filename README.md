@@ -1,4 +1,4 @@
-**`Status : LIVE on Single Quatt V2`**
+[**`Status : LIVE on Single Quatt V2`**](https://github.com/RneeJ/QwatD/blob/main/hints/teaser.md)
 
 # QwatD : Quatt Modbus Sniffer for Domoticz using USR-DR164 & Docker
 A passive (**read-only**) Modbus RTU sniffer running in Docker for the **Quatt hybrid heat pump** (both **Quatt Single** and **Quatt Duo** models). The tool monitors the RS485 connection between the Quatt CiC and the outdoor unit(s) via a **PUSR USR-DR164** device, publishing all measured values ​​as JSON to MQTT for direct integration into **Domoticz** (using MqttMapper).
