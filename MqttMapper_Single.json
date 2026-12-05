@@ -230,11 +230,9 @@
         "subtype": "73",
         "switchtype": "0",
         "mapping": {
-            "item": "defrost_mode"
-        },
-        "values": {
-            "0": "Off",
-            "1": "On"
+            "item": "defrost_mode",
+            "values": {"0": "Off","1": "On"},
+	        "default": "Off"
         }
     },
     "Quatt_HP1_Four_Way_Valve": {
@@ -244,11 +242,9 @@
         "subtype": "73",
         "switchtype": "0",
         "mapping": {
-            "item": "four_way_valve"
-        },
-        "values": {
-            "0": "Off",
-            "1": "On"
+            "item": "four_way_valve",
+            "values": {"0": "Off","1": "On"},
+	        "default": "Off"
         }
     },
     "Quatt_HP1_Pump_Relay": {
@@ -258,11 +254,9 @@
         "subtype": "73",
         "switchtype": "0",
         "mapping": {
-            "item": "pump_relay"
-        },
-        "values": {
-            "0": "Off",
-            "1": "On"
+            "item": "pump_relay",
+            "values": {"0": "Off","1": "On"},
+	        "default": "Off"
         }
     },
     "Quatt_HP1_Bottom_Heater": {
@@ -272,11 +266,9 @@
         "subtype": "73",
         "switchtype": "0",
         "mapping": {
-            "item": "bottom_heater"
-        },
-        "values": {
-            "0": "Off",
-            "1": "On"
+            "item": "bottom_heater",
+            "values": {"0": "Off","1": "On"},
+	        "default": "Off"
         }
     },
     "Quatt_HP1_Crankcase_Heater": {
@@ -286,11 +278,9 @@
         "subtype": "73",
         "switchtype": "0",
         "mapping": {
-            "item": "crankcase_heater"
-        },
-        "values": {
-            "0": "Off",
-            "1": "On"
+            "item": "crankcase_heater",
+            "values": {"0": "Off","1": "On"},
+	        "default": "Off"
         }
     },
     "Quatt_HP1_Silent_Mode": {
@@ -300,11 +290,9 @@
         "subtype": "73",
         "switchtype": "0",
         "mapping": {
-            "item": "silent_mode"
-        },
-        "values": {
-            "0": "Off",
-            "1": "On"
+            "item": "silent_mode",
+            "values": {"0": "Off","1": "On"},
+	        "default": "Off"
         }
     },
     "Quatt_HP1_Alarm_Flags": {
