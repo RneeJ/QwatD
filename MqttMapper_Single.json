@@ -231,8 +231,7 @@
         "switchtype": "0",
         "mapping": {
             "item": "defrost_mode",
-            "values": {"0": "Off","1": "On"},
-	        "default": "Off"
+            "digits": 0
         }
     },
     "Quatt_HP1_Four_Way_Valve": {
@@ -243,8 +242,7 @@
         "switchtype": "0",
         "mapping": {
             "item": "four_way_valve",
-            "values": {"0": "Off","1": "On"},
-	        "default": "Off"
+            "digits": 0
         }
     },
     "Quatt_HP1_Pump_Relay": {
@@ -255,8 +253,7 @@
         "switchtype": "0",
         "mapping": {
             "item": "pump_relay",
-            "values": {"0": "Off","1": "On"},
-	        "default": "Off"
+            "digits": 0
         }
     },
     "Quatt_HP1_Bottom_Heater": {
@@ -267,8 +264,7 @@
         "switchtype": "0",
         "mapping": {
             "item": "bottom_heater",
-            "values": {"0": "Off","1": "On"},
-	        "default": "Off"
+            "digits": 0
         }
     },
     "Quatt_HP1_Crankcase_Heater": {
@@ -279,8 +275,7 @@
         "switchtype": "0",
         "mapping": {
             "item": "crankcase_heater",
-            "values": {"0": "Off","1": "On"},
-	        "default": "Off"
+            "digits": 0
         }
     },
     "Quatt_HP1_Silent_Mode": {
@@ -291,8 +286,7 @@
         "switchtype": "0",
         "mapping": {
             "item": "silent_mode",
-            "values": {"0": "Off","1": "On"},
-	        "default": "Off"
+            "digits": 0
         }
     },
     "Quatt_HP1_Alarm_Flags": {
